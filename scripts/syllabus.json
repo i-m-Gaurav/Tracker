@@ -1,0 +1,607 @@
+[
+ {
+  "title": "Phase 1 — Engineering foundations and Python (Days 1–15)",
+  "sections": [
+   {
+    "title": "Software engineering discipline",
+    "topics": [
+     "Understanding an existing codebase",
+     "Reading unfamiliar code",
+     "Understanding project architecture",
+     "Git diff, staging, commits, branches and rollback",
+     "Debugging without relying entirely on AI",
+     "Reading stack traces",
+     "Understanding dependencies and package managers",
+     "Unit testing and integration testing",
+     "Writing maintainable code",
+     "Understanding asynchronous execution"
+    ]
+   },
+   {
+    "title": "Python programming",
+    "topics": [
+     "Variables and data types",
+     "Lists, tuples, sets and dictionaries",
+     "Conditions and loops",
+     "Functions and arguments",
+     "Lambda functions",
+     "List and dictionary comprehensions",
+     "Classes and objects",
+     "Inheritance and composition",
+     "Exception handling",
+     "Modules and packages",
+     "Virtual environments and pip",
+     "Type hints",
+     "Dataclasses",
+     "Iterators and generators",
+     "Decorators",
+     "Context managers",
+     "Asyncio, async and await",
+     "File handling and JSON",
+     "HTTP requests"
+    ]
+   },
+   {
+    "title": "Python backend development",
+    "topics": [
+     "FastAPI",
+     "Routing and HTTP methods",
+     "Request and response models",
+     "Pydantic validation",
+     "Dependency injection",
+     "Middleware",
+     "Authentication and authorization",
+     "Async API endpoints",
+     "Background tasks",
+     "Error handling",
+     "API documentation",
+     "Testing with pytest",
+     "Database integration",
+     "Build a FastAPI backend with authentication, CRUD, PostgreSQL and tests"
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Phase 2 — AI, ML and LLM fundamentals (Days 16–30)",
+  "sections": [
+   {
+    "title": "Artificial intelligence fundamentals",
+    "topics": [
+     "What is artificial intelligence?",
+     "AI vs machine learning vs deep learning",
+     "Supervised learning",
+     "Unsupervised learning",
+     "Reinforcement learning",
+     "Classification and regression",
+     "Training vs inference",
+     "Training data and testing data",
+     "Overfitting and underfitting",
+     "Model parameters and hyperparameters",
+     "Loss functions",
+     "Gradient descent"
+    ]
+   },
+   {
+    "title": "Mathematics for AI",
+    "topics": [
+     "Linear algebra basics",
+     "Vectors and matrices",
+     "Vector dimensions",
+     "Dot products",
+     "Matrix multiplication",
+     "Probability",
+     "Conditional probability",
+     "Mean, median and standard deviation",
+     "Basic statistics",
+     "Derivatives and gradients",
+     "Cosine similarity"
+    ]
+   },
+   {
+    "title": "Neural networks and transformers",
+    "topics": [
+     "What is a neural network?",
+     "Neurons and layers",
+     "Activation functions",
+     "Forward propagation",
+     "Backpropagation (conceptually)",
+     "What is a language model?",
+     "How language models predict tokens",
+     "Tokenization",
+     "Vocabulary and token IDs",
+     "Context windows",
+     "Attention mechanism",
+     "Self-attention",
+     "Positional encoding",
+     "Transformer architecture",
+     "Encoder vs decoder",
+     "Pretraining and post-training",
+     "Why hallucinations happen",
+     "Temperature and sampling",
+     "Model context limitations"
+    ]
+   },
+   {
+    "title": "Understanding modern LLMs",
+    "topics": [
+     "GPT-style models",
+     "Claude-style models",
+     "Open-weight models",
+     "Model families and model selection",
+     "Reasoning models",
+     "Multimodal models",
+     "Input and output tokens",
+     "Token pricing",
+     "Latency",
+     "Model quantization (conceptually)",
+     "Open-source vs hosted models",
+     "Build a Python text classifier using a pretrained model; explain tokens, inference and model output"
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Phase 3 — LLM application development (Days 31–45)",
+  "sections": [
+   {
+    "title": "LLM APIs",
+    "topics": [
+     "API keys and environment variables",
+     "OpenAI API",
+     "Anthropic API",
+     "Request and response structures",
+     "System, user and assistant messages",
+     "Conversation history",
+     "Stateless vs stateful interactions",
+     "Streaming responses",
+     "Error handling",
+     "Rate limits",
+     "Retries and exponential backoff",
+     "Timeouts",
+     "Token usage and cost calculation"
+    ]
+   },
+   {
+    "title": "Prompt engineering",
+    "topics": [
+     "System prompts",
+     "User prompts",
+     "Instruction hierarchy",
+     "Zero-shot prompting",
+     "Few-shot prompting",
+     "Role prompting",
+     "Context injection",
+     "Prompt templates",
+     "Delimiters",
+     "Output constraints",
+     "Prompt injection",
+     "Prompt versioning",
+     "Prompt testing"
+    ]
+   },
+   {
+    "title": "Structured output",
+    "topics": [
+     "JSON mode",
+     "JSON Schema",
+     "Structured Outputs",
+     "Pydantic schemas",
+     "Zod schemas",
+     "Schema validation",
+     "Handling incomplete or invalid responses",
+     "Function calling",
+     "Tool definitions",
+     "Tool arguments and validation"
+    ]
+   },
+   {
+    "title": "Advanced LLM interaction",
+    "topics": [
+     "Streaming using Server-Sent Events",
+     "Frontend streaming interfaces",
+     "Conversation persistence",
+     "Token counting",
+     "Context management",
+     "Conversation summarization",
+     "Multi-turn conversations",
+     "Multimodal inputs",
+     "Image understanding",
+     "Audio input and output",
+     "Document extraction",
+     "Build an AI chat application using Next.js, FastAPI and an LLM API with streaming, conversation history and structured responses"
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Phase 4 — Embeddings, vector databases and RAG (Days 46–65)",
+  "sections": [
+   {
+    "title": "Embeddings",
+    "topics": [
+     "What are embeddings?",
+     "Text embeddings",
+     "Embedding dimensions",
+     "Semantic similarity",
+     "Vector representations",
+     "Cosine similarity",
+     "Euclidean distance",
+     "Dot product",
+     "Embedding models",
+     "Similarity search",
+     "Embedding storage",
+     "Embedding generation pipelines"
+    ]
+   },
+   {
+    "title": "Vector databases",
+    "topics": [
+     "PostgreSQL with pgvector",
+     "Vector indexing",
+     "HNSW",
+     "IVFFlat",
+     "Approximate nearest-neighbor search",
+     "Metadata filtering",
+     "Similarity thresholds",
+     "Index performance",
+     "Vector database trade-offs",
+     "Explore Qdrant, Pinecone and Chroma"
+    ]
+   },
+   {
+    "title": "Retrieval-Augmented Generation (RAG)",
+    "topics": [
+     "What is RAG?",
+     "Why RAG exists",
+     "RAG architecture",
+     "Document ingestion",
+     "PDF parsing",
+     "HTML parsing",
+     "Text extraction",
+     "Text cleaning",
+     "Chunking strategies",
+     "Fixed-size chunking",
+     "Semantic chunking",
+     "Chunk overlap",
+     "Embedding generation",
+     "Vector storage",
+     "Retrieval",
+     "Context construction",
+     "Answer generation",
+     "Source citations",
+     "Metadata filtering"
+    ]
+   },
+   {
+    "title": "Advanced RAG",
+    "topics": [
+     "Hybrid search",
+     "Keyword search and BM25",
+     "Dense vs sparse retrieval",
+     "Reranking",
+     "Query rewriting",
+     "Query expansion",
+     "Multi-query retrieval",
+     "Parent-child retrieval",
+     "Contextual retrieval",
+     "Multi-document retrieval",
+     "Retrieval evaluation",
+     "Precision and recall",
+     "Faithfulness",
+     "Groundedness",
+     "RAG failure analysis",
+     "Build a document intelligence platform with PDF uploads and cited answers; handle irrelevant questions, missing information and incorrect retrieval"
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Phase 5 — AI agents and tool calling (Days 66–80)",
+  "sections": [
+   {
+    "title": "Function calling and tools",
+    "topics": [
+     "Tool definitions",
+     "Tool schemas",
+     "Function execution",
+     "Tool responses",
+     "Tool selection",
+     "Multiple tool calls",
+     "Parallel tool execution",
+     "Tool error handling",
+     "Permission management",
+     "Tool validation"
+    ]
+   },
+   {
+    "title": "Agent architecture",
+    "topics": [
+     "What is an AI agent?",
+     "Agent vs chatbot",
+     "Agentic workflows",
+     "Reasoning and acting loops",
+     "Planning",
+     "Task decomposition",
+     "Tool selection",
+     "State management",
+     "Short-term memory",
+     "Long-term memory",
+     "Agent execution limits",
+     "Stopping conditions",
+     "Human approval",
+     "Human-in-the-loop workflows"
+    ]
+   },
+   {
+    "title": "Frameworks and protocols",
+    "topics": [
+     "Build a simple agent manually using an LLM API",
+     "Learn LangChain fundamentals",
+     "Learn LangGraph",
+     "Understand MCP (Model Context Protocol)",
+     "Explore multi-agent architectures"
+    ]
+   },
+   {
+    "title": "Production agent concepts",
+    "topics": [
+     "Durable execution",
+     "Checkpointing",
+     "State persistence",
+     "Workflow orchestration",
+     "Agent retries",
+     "Idempotency",
+     "Tool permissions",
+     "Sandboxing",
+     "Human intervention",
+     "Observability",
+     "Build an AI research assistant that searches the web, retrieves documents, calls tools and asks for human approval before sensitive actions"
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Phase 6 — Evaluation, reliability and production AI (Days 81–95)",
+  "sections": [
+   {
+    "title": "LLM evaluation",
+    "topics": [
+     "Why traditional unit tests aren't enough",
+     "Golden datasets",
+     "Test cases",
+     "Expected outputs",
+     "Evaluation datasets",
+     "LLM-as-a-judge",
+     "Human evaluation",
+     "Pairwise comparisons",
+     "Evaluation metrics",
+     "Regression testing",
+     "RAG evaluation",
+     "Agent evaluation"
+    ]
+   },
+   {
+    "title": "Reliability",
+    "topics": [
+     "Hallucination detection",
+     "Output validation",
+     "Retry strategies",
+     "Fallback models",
+     "Model timeouts",
+     "Rate limiting",
+     "Circuit breakers",
+     "Caching",
+     "Idempotent execution",
+     "Graceful degradation"
+    ]
+   },
+   {
+    "title": "AI security",
+    "topics": [
+     "Prompt injection",
+     "Indirect prompt injection",
+     "Data leakage",
+     "Sensitive information exposure",
+     "Tool permission boundaries",
+     "Output sanitization",
+     "Input validation",
+     "Authentication and authorization",
+     "Tenant isolation",
+     "Secure API key management",
+     "Untrusted document handling"
+    ]
+   },
+   {
+    "title": "Observability",
+    "topics": [
+     "Logging",
+     "Tracing",
+     "Token tracking",
+     "Cost tracking",
+     "Latency monitoring",
+     "Model response monitoring",
+     "Retrieval tracing",
+     "Agent execution tracing",
+     "Error analysis",
+     "Production dashboards",
+     "Add automated evaluation, security controls, monitoring and cost tracking to the RAG and agent applications"
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Phase 7 — Advanced AI engineering (Days 96–105)",
+  "sections": [
+   {
+    "title": "Model customization",
+    "topics": [
+     "When to use prompting vs RAG vs fine-tuning",
+     "Dataset preparation",
+     "Data cleaning",
+     "Training and validation splits",
+     "Supervised fine-tuning",
+     "LoRA",
+     "QLoRA",
+     "Parameter-efficient fine-tuning",
+     "Model evaluation",
+     "Model deployment"
+    ]
+   },
+   {
+    "title": "Open-source model ecosystem",
+    "topics": [
+     "Hugging Face",
+     "Transformers",
+     "Tokenizers",
+     "Datasets",
+     "Model cards",
+     "Model loading",
+     "Local inference",
+     "Ollama",
+     "vLLM fundamentals",
+     "Quantization",
+     "GPU memory",
+     "Inference optimization"
+    ]
+   },
+   {
+    "title": "Multimodal AI",
+    "topics": [
+     "Vision-language models",
+     "Image understanding",
+     "OCR",
+     "Speech-to-text",
+     "Text-to-speech",
+     "Audio understanding",
+     "Video understanding",
+     "Multimodal RAG"
+    ]
+   },
+   {
+    "title": "AI infrastructure",
+    "topics": [
+     "Dockerized AI services",
+     "GPU vs CPU inference",
+     "Model serving",
+     "Asynchronous processing",
+     "Message queues",
+     "Redis",
+     "Background workers",
+     "Horizontal scaling",
+     "Load balancing",
+     "Cloud deployment",
+     "Model cost optimization"
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Phase 8 — Portfolio and job preparation (Days 106–120)",
+  "sections": [
+   {
+    "title": "Project 1: Enterprise Knowledge Assistant",
+    "topics": [
+     "Upload and process documents",
+     "PDF extraction",
+     "Semantic and hybrid retrieval",
+     "Vector search",
+     "Source citations",
+     "Multi-user authentication",
+     "Evaluation dashboard",
+     "Document-level permissions"
+    ]
+   },
+   {
+    "title": "Project 2: AI Research Agent",
+    "topics": [
+     "User-defined research tasks",
+     "Web search",
+     "Tool calling",
+     "Research planning",
+     "Document retrieval",
+     "Persistent state",
+     "Human approval",
+     "Research report generation"
+    ]
+   },
+   {
+    "title": "Project 3: Natural Language Data Analyst",
+    "topics": [
+     "Connect to a database",
+     "Ask questions in natural language",
+     "Generate SQL",
+     "Validate SQL before execution",
+     "Execute read-only queries",
+     "Return charts and insights",
+     "Handle incorrect queries",
+     "Enforce database permissions"
+    ]
+   },
+   {
+    "title": "For every project",
+    "topics": [
+     "GitHub repository with a good README",
+     "Architecture diagram",
+     "Database schema",
+     "API documentation",
+     "Tests",
+     "Deployment",
+     "Demo video",
+     "Explanation of architectural decisions",
+     "Known limitations and trade-offs"
+    ]
+   }
+  ]
+ },
+ {
+  "title": "First 20 days — Day-by-day syllabus",
+  "sections": [
+   {
+    "title": "Days 1–5: Engineering discipline",
+    "topics": [
+     "Day 1: Codebase literacy — project structure, entry points, execution flow and dependencies",
+     "Day 2: Git and code changes — diff, staging, commits, rollback, branches and merge conflicts",
+     "Day 3: Debugging — stack traces, breakpoints, logs and root cause analysis",
+     "Day 4: Testing — unit tests, integration tests, mocks and assertions",
+     "Day 5: Software architecture — frontend/backend communication, layers, services and repositories",
+     "Trace an existing React feature from user action through component, API request, backend route, controller, service and database to response and UI; write down every file involved"
+    ]
+   },
+   {
+    "title": "Days 6–10: Python fundamentals",
+    "topics": [
+     "Day 6: Python setup — installation, VS Code, virtual environments and pip",
+     "Day 7: Data structures — lists, dictionaries, tuples and sets",
+     "Day 8: Functions — arguments, return values, scope, lambda and comprehensions",
+     "Day 9: OOP — classes, objects, inheritance and composition",
+     "Day 10: Error handling — exceptions, modules, packages, file handling and JSON",
+     "Build a Python command-line task manager with create, update, delete and list operations, storing tasks in JSON"
+    ]
+   },
+   {
+    "title": "Days 11–15: Python backend development",
+    "topics": [
+     "Day 11: Advanced Python — type hints, decorators, generators and iterators",
+     "Day 12: Async Python — asyncio, async/await, concurrency and event loop",
+     "Day 13: HTTP and APIs — methods, status codes, headers, requests and JSON",
+     "Day 14: FastAPI — routing, request models, response models and Pydantic",
+     "Day 15: Database integration — PostgreSQL, SQL basics, CRUD and database connections",
+     "Build a task management REST API using FastAPI and PostgreSQL"
+    ]
+   },
+   {
+    "title": "Days 16–20: Introduction to AI and LLMs",
+    "topics": [
+     "Day 16: AI vs ML vs DL — differences, use cases, supervised and unsupervised learning",
+     "Day 17: Machine learning — training, inference, datasets, features, labels and overfitting",
+     "Day 18: Neural networks — neurons, layers, activation, weights and gradients",
+     "Day 19: NLP — natural language processing, tokenization, vocabulary and token IDs",
+     "Day 20: LLM fundamentals — transformers, attention, context windows and next-token prediction",
+     "Tokenize a sentence using a tokenizer library, inspect token IDs and understand how a language model receives text",
+     "Explain what happens when a message is sent to an LLM"
+    ]
+   }
+  ]
+ }
+]

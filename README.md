@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI full stack tracker
 
-## Getting Started
+A personal study tracker for the road from full-stack developer to AI full-stack engineer: a chapter-by-chapter syllabus, a streak and activity graph, and spaced-repetition quizzes that keep studied topics from fading.
 
-First, run the development server:
+## Run it
 
 ```bash
+npm install
+cp .env.example .env.local   # then fill in MONGODB_URI
+npm run seed                 # loads the syllabus into an empty database
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Environment variables
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Name | Required | What it does |
+| --- | --- | --- |
+| `MONGODB_URI` | yes | MongoDB connection string, including the database name. |
+| `ANTHROPIC_API_KEY` | no | Turns on quiz questions written by Claude. Without it, quizzes ask you to recall each topic and grade yourself. |
+| `APP_PASSCODE` | no | Makes the site private behind a passcode. |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Set the same variables wherever the app is hosted.
 
-## Learn More
+## How the quiz decides what to ask
 
-To learn more about Next.js, take a look at the following resources:
+- Ticking a topic as studied schedules its first quiz for the next day.
+- Each answer updates the topic's memory strength using the FSRS-4.5 model (`src/lib/srs.ts`). A topic is due when the chance of recalling it is predicted to drop to 90%. Typical gaps after correct answers: 1 day, 4 days, 2 weeks, 7 weeks, then capped at 6 months.
+- A wrong answer brings the topic back the next day. Three misses flags it for re-study.
+- When more topics are due than fit in one quiz, they are dealt round-robin across three age groups (studied this week, this month, earlier), weakest first within each, so new topics can't crowd out old ones (`src/lib/quiz-select.ts`).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Layout
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `src/app` — pages (`/`, `/syllabus`, `/quiz`, `/login`) and server actions.
+- `src/components` — client components.
+- `src/lib` — database access, memory model, quiz selection, stats.
+- `scripts/seed.mjs` — one-off syllabus import from `scripts/syllabus.json`.

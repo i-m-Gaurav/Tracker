@@ -1,69 +1,200 @@
-import Image from "next/image";
+import { Suspense } from "react";
+import Link from "next/link";
+import { ActivityGrid } from "@/components/activity-grid";
+import { GoalStepper } from "@/components/goal-stepper";
+import { Bar, ButtonLink, LoadError, Panel } from "@/components/ui";
+import { UpNext } from "@/components/up-next";
+import { guardPage } from "@/lib/auth";
+import { getActivity, getSettings, getSyllabus } from "@/lib/data";
+import { plural, shiftDay } from "@/lib/dates";
+import { computeStats, type Stats } from "@/lib/stats";
 
-export default function Home() {
+export default function TodayPage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <Suspense fallback={<TodaySkeleton />}>
+      <Today />
+    </Suspense>
+  );
+}
+
+function headline(s: Stats) {
+  if (s.done === 0) {
+    return [`${s.total} topics stand between you and AI full stack.`, "Tick off the first one today."];
+  }
+  let streak: string;
+  if (s.streak > 0 && s.activeToday) streak = `${s.streak}-day streak, and today already counts.`;
+  else if (s.streak > 0) streak = `${s.streak}-day streak. Study or quiz today to keep it.`;
+  else streak = "No streak running. One topic today starts a new one.";
+
+  const memory =
+    s.dueCount > 0
+      ? `${plural(s.dueCount, "topic is", "topics are")} fading. Quiz ${s.dueCount === 1 ? "it" : "them"} before ${s.dueCount === 1 ? "it slips" : "they slip"}.`
+      : "Nothing is due for a quiz.";
+  return [streak, memory];
+}
+
+async function Today() {
+  await guardPage();
+  let data;
+  try {
+    data = await Promise.all([getSyllabus(), getActivity(), getSettings()]);
+  } catch (error) {
+    return <LoadError error={error} />;
+  }
+  const [syllabus, activity, settings] = data;
+  const now = new Date();
+  const s = computeStats(syllabus, activity, settings.timezone, now);
+  const [first, second] = headline(s);
+
+  const sectionTitle = new Map(syllabus.sections.map((sec) => [sec.id, sec.title]));
+  const chapterOrder = new Map(syllabus.chapters.map((c) => [c.id, c.order]));
+  const sectionOrder = new Map(syllabus.sections.map((sec) => [sec.id, sec.order]));
+  const upNext = syllabus.topics
+    .filter((t) => !t.done)
+    .sort(
+      (a, b) =>
+        (chapterOrder.get(a.chapterId) ?? 0) - (chapterOrder.get(b.chapterId) ?? 0) ||
+        (sectionOrder.get(a.sectionId) ?? 0) - (sectionOrder.get(b.sectionId) ?? 0) ||
+        a.order - b.order,
+    )
+    .slice(0, 5)
+    .map((t) => ({ id: t.id, title: t.title, sectionTitle: sectionTitle.get(t.sectionId) ?? "" }));
+
+  let activeDays = 0;
+  for (let i = 0; i < 365; i++) {
+    const a = activity[shiftDay(s.today, -i)];
+    if (a && a.study + a.review > 0) activeDays++;
+  }
+
+  const goalMet = s.studiedToday >= settings.dailyGoal;
+  const weekDelta = s.thisWeek - s.lastWeek;
+
+  return (
+    <div className="rise space-y-8">
+      <header>
+        <h1 className="max-w-[26ch] text-[clamp(2rem,5.2vw,3.5rem)] font-semibold leading-[1.04]">
+          {first} <span className="text-muted">{second}</span>
+        </h1>
+        <div className="mt-6 flex flex-wrap gap-3">
+          {s.dueCount > 0 ? (
+            <ButtonLink href="/quiz">Start quiz · {s.dueCount} due</ButtonLink>
+          ) : null}
+          <ButtonLink href="/syllabus" variant={s.dueCount > 0 ? "quiet" : "primary"}>
+            {s.done === 0 ? "Open the syllabus" : "Continue the syllabus"}
+          </ButtonLink>
+        </div>
+      </header>
+
+      <Panel className="!p-0">
+        <dl className="grid grid-cols-2 divide-line max-lg:[&>*:nth-child(-n+2)]:border-b max-lg:[&>*:nth-child(odd)]:border-r lg:grid-cols-4 lg:divide-x [&>*]:border-line">
+          <Figure label="Studied" value={`${Math.floor(s.percent)}%`} note={`${s.done} of ${s.total} topics`}>
+            <Bar value={s.percent} className="mt-3" />
+          </Figure>
+          <Figure
+            label="Today"
+            value={`${s.studiedToday} / ${settings.dailyGoal}`}
+            note={goalMet ? "Goal met" : `${plural(settings.dailyGoal - s.studiedToday, "topic")} to go`}
+          >
+            <div className="mt-3">
+              <GoalStepper goal={settings.dailyGoal} />
+            </div>
+          </Figure>
+          <Figure
+            label="Memory"
+            value={s.memory === null ? "—" : `${Math.round(s.memory * 100)}%`}
+            note={
+              s.memory === null
+                ? "Starts once you study a topic"
+                : `Likely recall across ${plural(s.learnedCount, "studied topic")}`
+            }
+          />
+          <Figure
+            label="This week"
+            value={String(s.thisWeek)}
+            note={
+              s.lastWeek === 0 && s.thisWeek === 0
+                ? "Topics in the last 7 days"
+                : weekDelta === 0
+                  ? "Same as the week before"
+                  : `${Math.abs(weekDelta)} ${weekDelta > 0 ? "more" : "fewer"} than the week before`
+            }
+          />
+        </dl>
+      </Panel>
+
+      <Panel>
+        <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+          <h2 className="text-xl font-semibold">Activity</h2>
+          <p className="text-sm text-muted">
+            {plural(activeDays, "active day")} in the past year · best streak {plural(s.bestStreak, "day")}
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+        <ActivityGrid activity={activity} today={s.today} />
+      </Panel>
+
+      <div className="grid gap-8 lg:grid-cols-[1.25fr_1fr]">
+        <Panel>
+          <div className="mb-2 flex items-baseline justify-between gap-4">
+            <h2 className="text-xl font-semibold">Roadmap</h2>
+            {s.daysToFinish ? (
+              <p className="text-right text-sm text-muted">At this pace, done in about {plural(s.daysToFinish, "day")}</p>
+            ) : null}
+          </div>
+          <ul className="divide-y divide-line">
+            {s.perChapter.map((c) => (
+              <li key={c.id}>
+                <Link href={`/syllabus#${c.id}`} className="group block py-3.5">
+                  <div className="flex items-baseline justify-between gap-4">
+                    <span className="font-medium leading-snug group-hover:text-iris">{c.title}</span>
+                    <span className="tabular shrink-0 text-sm text-muted">
+                      {c.done}/{c.total}
+                    </span>
+                  </div>
+                  <Bar value={c.total ? (c.done / c.total) * 100 : 0} className="mt-2.5" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Panel>
+
+        <Panel className="self-start">
+          <h2 className="text-xl font-semibold">Up next</h2>
+          {upNext.length > 0 ? (
+            <>
+              <p className="mt-1 text-sm text-muted">Tick a topic once you’ve studied it. It joins your quiz rotation from tomorrow.</p>
+              <div className="mt-2">
+                <UpNext key={upNext.map((t) => t.id).join()} items={upNext} />
+              </div>
+            </>
+          ) : (
+            <p className="mt-2 text-muted">Every topic is studied. Keep the quizzes going so it stays that way.</p>
+          )}
+        </Panel>
+      </div>
+    </div>
+  );
+}
+
+function Figure({ label, value, note, children }: { label: string; value: string; note: string; children?: React.ReactNode }) {
+  return (
+    <div className="p-5 sm:p-6">
+      <dt className="text-sm font-medium text-muted">{label}</dt>
+      <dd>
+        <p className="tabular mt-1 font-display text-[2rem] font-semibold leading-none tracking-tight">{value}</p>
+        <p className="mt-2 text-[13px] leading-snug text-muted">{note}</p>
+        {children}
+      </dd>
+    </div>
+  );
+}
+
+function TodaySkeleton() {
+  return (
+    <div className="space-y-8" aria-busy="true" aria-label="Loading your progress">
+      <div className="skeleton h-28 max-w-xl" />
+      <div className="skeleton h-36" />
+      <div className="skeleton h-56" />
+      <div className="skeleton h-72" />
     </div>
   );
 }

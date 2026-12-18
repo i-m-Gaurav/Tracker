@@ -1,26 +1,105 @@
 @import "tailwindcss";
 
+@theme static {
+  --color-paper: #eef0f7;
+  --color-surface: #ffffff;
+  --color-ink: #171a3a;
+  --color-muted: #5d6286;
+  --color-line: #d9dcec;
+  --color-iris: #3d2fe8;
+  --color-iris-deep: #2a1fb8;
+  --color-iris-soft: #e8e6fd;
+  --color-marigold: #ffb224;
+  --color-marigold-soft: #fff1d1;
+  --color-mint: #0b8f68;
+  --color-mint-soft: #dcf5ec;
+  --color-rose: #d93a52;
+  --color-rose-soft: #fde4e8;
+
+  /* Activity ramp: empty, then four steps of iris. */
+  --color-heat-0: #e1e4f1;
+  --color-heat-1: #c5c0fb;
+  --color-heat-2: #9d92f8;
+  --color-heat-3: #6b5cf1;
+  --color-heat-4: #3d2fe8;
+
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-face), var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  color-scheme: light;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+}
+
+button,
+summary,
+[role="button"] {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-iris);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise {
+  animation: rise 0.28s ease-out both;
+}
+
+@keyframes pulse-soft {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.skeleton {
+  background: var(--color-line);
+  border-radius: 10px;
+  animation: pulse-soft 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .skeleton {
+    animation: none;
+  }
+  * {
+    transition-duration: 0s !important;
+  }
 }
