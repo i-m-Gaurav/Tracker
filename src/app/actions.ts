@@ -274,6 +274,9 @@ export async function startQuiz(mode: "due" | "practice"): Promise<QuizSession> 
         console.error("Quiz generation failed", error);
         notice = "Questions couldn't be written right now, so this quiz uses recall from memory instead.";
       }
+      if (questions.size === 0) {
+        notice = "Questions couldn't be written right now, so this quiz uses recall from memory instead.";
+      }
     }
   }
 

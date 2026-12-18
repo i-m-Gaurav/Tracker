@@ -59,7 +59,7 @@ export function Quiz({ overview }: { overview: Overview }) {
         <div aria-busy="true" aria-live="polite">
           <h1 className="text-3xl font-semibold">{overview.ai ? "Writing your questions" : "Picking your topics"}</h1>
           <p className="mt-2 text-muted">
-            {overview.ai ? "Fresh questions for each topic, so you can't pass by remembering last time's answer. This takes up to a minute." : "One moment."}
+            {overview.ai ? "Fresh questions for each topic, so you can't pass by remembering last time's answer. This can take a minute or two on free models." : "One moment."}
           </p>
           <div className="mt-6 space-y-3">
             <div className="skeleton h-5 w-3/4" />
@@ -197,7 +197,7 @@ function Intro({ overview, error, onBegin }: { overview: Overview; error: string
 
       <p className="text-sm leading-relaxed text-muted">
         {overview.ai
-          ? "Each question is written fresh for the topic, then your answer sets when you see it again: a day later at first, then about 4 days, 2 weeks, 2 months. Miss one and it comes back tomorrow."
+          ? "Each question is written fresh for the topic by an AI model, then your answer sets when you see it again: a day later at first, then about 4 days, 2 weeks, 2 months. Miss one and it comes back tomorrow."
           : "You'll be asked to recall each topic from memory and grade yourself. Your grade sets when you see it again: a day later at first, then about 4 days, 2 weeks, 2 months. Forget one and it comes back tomorrow."}
       </p>
     </div>

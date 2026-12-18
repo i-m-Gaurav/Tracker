@@ -16,8 +16,12 @@ npm run dev
 | Name | Required | What it does |
 | --- | --- | --- |
 | `MONGODB_URI` | yes | MongoDB connection string, including the database name. |
-| `ANTHROPIC_API_KEY` | no | Turns on quiz questions written by Claude. Without it, quizzes ask you to recall each topic and grade yourself. |
+| `GROQ_API_KEY` | no | Quiz questions written by a model on Groq's free tier (default `openai/gpt-oss-120b`, override with `GROQ_MODEL`). |
+| `OPENROUTER_API_KEY` | no | Quiz questions from OpenRouter (default `openrouter/free`, which picks an available free model; override with `OPENROUTER_MODEL`). |
+| `ANTHROPIC_API_KEY` | no | Quiz questions written by Claude. |
 | `APP_PASSCODE` | no | Makes the site private behind a passcode. |
+
+Question writers are tried in the order Groq, OpenRouter, Claude; if one fails or is rate limited the next takes over. With no key set, quizzes ask you to recall each topic and grade yourself.
 
 Set the same variables wherever the app is hosted.
 

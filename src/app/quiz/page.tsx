@@ -11,7 +11,7 @@ import { isDue, LEECH_LAPSES } from "@/lib/srs";
 export const metadata: Metadata = { title: "Quiz" };
 
 // Writing a set of questions can take a while.
-export const maxDuration = 120;
+export const maxDuration = 180;
 
 export default function QuizPage() {
   return (
