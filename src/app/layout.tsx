@@ -11,16 +11,14 @@ export const metadata: Metadata = {
   description: "Study plan, streaks and memory quizzes for the road to AI full-stack engineer.",
 };
 
-export const viewport: Viewport = { themeColor: "#eef0f7" };
+export const viewport: Viewport = { themeColor: "#0b0c16" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${display.variable} ${body.variable} h-full antialiased`}>
       <body className="min-h-full">
         <Nav />
-        <div className="lg:pl-[224px]">
-          <main className="mx-auto w-full max-w-[1060px] px-4 pb-28 pt-6 sm:px-8 lg:px-10 lg:pb-16 lg:pt-10">{children}</main>
-        </div>
+        <main className="mx-auto w-full max-w-[1100px] px-4 pb-20 pt-8 sm:px-8 lg:px-10 lg:pt-12">{children}</main>
       </body>
     </html>
   );

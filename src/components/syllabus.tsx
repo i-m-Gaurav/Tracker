@@ -164,7 +164,7 @@ export function SyllabusView({ initial, now }: { initial: Syllabus; now: string 
           onClick={() => setEditing((e) => !e)}
           aria-pressed={editing}
           className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-sm font-semibold transition-colors ${
-            editing ? "border-iris bg-iris text-white" : "border-line bg-surface hover:border-iris hover:text-iris"
+            editing ? "border-iris bg-iris text-paper" : "border-line bg-surface hover:border-iris hover:text-iris"
           }`}
         >
           {editing ? <Check className="size-4" /> : <Pencil className="size-4" />}
@@ -430,7 +430,7 @@ function AddRow({ placeholder, onAdd, strong }: { placeholder: string; onAdd: (t
         className="min-w-0 flex-1 bg-transparent py-1 text-[15px] placeholder:text-muted/70 focus:outline-none"
       />
       {title.trim() ? (
-        <button type="submit" disabled={busy} className="rounded-lg bg-iris px-3 py-1.5 text-sm font-semibold text-white hover:bg-iris-deep disabled:opacity-50">
+        <button type="submit" disabled={busy} className="rounded-lg bg-iris px-3 py-1.5 text-sm font-semibold text-paper hover:bg-iris-deep disabled:opacity-50">
           {busy ? "Adding…" : "Add"}
         </button>
       ) : null}
@@ -441,9 +441,9 @@ function AddRow({ placeholder, onAdd, strong }: { placeholder: string; onAdd: (t
 function memoryChip(topic: Topic, now: Date) {
   if (!topic.srs) return null;
   if (topic.srs.lapses >= LEECH_LAPSES) return { text: "Study again", tone: "bg-rose-soft text-rose" };
-  if (isDue(topic.srs, now)) return { text: "Quiz due", tone: "bg-marigold-soft text-[#8a5a00]" };
+  if (isDue(topic.srs, now)) return { text: "Quiz due", tone: "bg-marigold-soft text-marigold" };
   const days = Math.max(1, Math.round((new Date(topic.srs.due).getTime() - now.getTime()) / DAY_MS));
-  return { text: `Quiz in ${shortInterval(days)}`, tone: "bg-paper text-muted" };
+  return { text: `Quiz in ${shortInterval(days)}`, tone: "bg-heat-0 text-muted" };
 }
 
 function TopicRow({
@@ -486,7 +486,7 @@ function TopicRow({
           aria-label={`${topic.title}: ${topic.done ? "studied" : "not studied"}`}
           onClick={onToggle}
           className={`mt-0.5 grid size-[22px] shrink-0 place-items-center rounded-[7px] border-[1.5px] transition-colors ${
-            topic.done ? "border-iris bg-iris text-white" : "border-muted/50 bg-surface hover:border-iris"
+            topic.done ? "border-iris bg-iris text-paper" : "border-muted/50 bg-surface hover:border-iris"
           }`}
         >
           {topic.done ? <Check className="size-3.5" strokeWidth={3} /> : null}
@@ -631,7 +631,7 @@ function Resources({
             placeholder="Name (optional)"
             className="min-w-[140px] flex-1 rounded-lg border border-line bg-surface px-3 py-2 text-sm"
           />
-          <button type="submit" disabled={busy || !url.trim()} className="rounded-lg bg-iris px-3 py-2 text-sm font-semibold text-white hover:bg-iris-deep disabled:opacity-50">
+          <button type="submit" disabled={busy || !url.trim()} className="rounded-lg bg-iris px-3 py-2 text-sm font-semibold text-paper hover:bg-iris-deep disabled:opacity-50">
             {busy ? "Saving…" : "Save link"}
           </button>
           <button type="button" onClick={() => setAdding(false)} className="rounded-lg px-2 py-2 text-sm font-medium text-muted hover:text-ink">

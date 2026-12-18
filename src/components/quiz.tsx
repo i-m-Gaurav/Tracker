@@ -278,7 +278,7 @@ function Question({
         </button>
       </div>
 
-      {notice ? <p className="mt-4 rounded-xl bg-marigold-soft px-4 py-3 text-sm text-[#7a4f00]">{notice}</p> : null}
+      {notice ? <p className="mt-4 rounded-xl bg-marigold-soft px-4 py-3 text-sm text-marigold">{notice}</p> : null}
 
       <Panel className="rise mt-5">
         <p className="text-sm text-muted">

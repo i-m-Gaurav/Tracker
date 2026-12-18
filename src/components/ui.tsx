@@ -4,7 +4,7 @@ import type { ComponentProps, ReactNode } from "react";
 const BUTTON =
   "inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-[15px] font-semibold transition-colors disabled:opacity-50";
 const VARIANTS = {
-  primary: "bg-iris text-white hover:bg-iris-deep",
+  primary: "bg-iris text-paper hover:bg-iris-deep",
   quiet: "border border-line bg-surface text-ink hover:border-iris hover:text-iris",
 };
 

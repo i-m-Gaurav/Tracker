@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { ActivityGrid } from "@/components/activity-grid";
 import { GoalStepper } from "@/components/goal-stepper";
-import { Bar, ButtonLink, LoadError, Panel } from "@/components/ui";
+import { Bar, ButtonLink, LoadError } from "@/components/ui";
 import { UpNext } from "@/components/up-next";
 import { guardPage } from "@/lib/auth";
 import { getActivity, getSettings, getSyllabus } from "@/lib/data";
@@ -70,7 +70,7 @@ async function Today() {
   const weekDelta = s.thisWeek - s.lastWeek;
 
   return (
-    <div className="rise space-y-8">
+    <div className="rise space-y-10">
       <header>
         <h1 className="max-w-[26ch] text-[clamp(2rem,5.2vw,3.5rem)] font-semibold leading-[1.04]">
           {first} <span className="text-muted">{second}</span>
@@ -85,8 +85,8 @@ async function Today() {
         </div>
       </header>
 
-      <Panel className="!p-0">
-        <dl className="grid grid-cols-2 divide-line max-lg:[&>*:nth-child(-n+2)]:border-b max-lg:[&>*:nth-child(odd)]:border-r lg:grid-cols-4 lg:divide-x [&>*]:border-line">
+      <div className="border-y border-line">
+        <dl className="grid grid-cols-2 divide-line max-lg:[&>*:nth-child(-n+2)]:border-b max-lg:[&>*:nth-child(odd)]:border-r max-lg:[&>*:nth-child(even)]:pl-5 lg:grid-cols-4 lg:divide-x lg:[&>*:not(:first-child)]:pl-6 [&>*]:border-line">
           <Figure label="Studied" value={`${Math.floor(s.percent)}%`} note={`${s.done} of ${s.total} topics`}>
             <Bar value={s.percent} className="mt-3" />
           </Figure>
@@ -120,9 +120,9 @@ async function Today() {
             }
           />
         </dl>
-      </Panel>
+      </div>
 
-      <Panel>
+      <section>
         <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
           <h2 className="text-xl font-semibold">Activity</h2>
           <p className="text-sm text-muted">
@@ -130,10 +130,10 @@ async function Today() {
           </p>
         </div>
         <ActivityGrid activity={activity} today={s.today} />
-      </Panel>
+      </section>
 
-      <div className="grid gap-8 lg:grid-cols-[1.25fr_1fr]">
-        <Panel>
+      <div className="grid gap-x-12 gap-y-10 border-t border-line pt-8 lg:grid-cols-[1.25fr_1fr]">
+        <section>
           <div className="mb-2 flex items-baseline justify-between gap-4">
             <h2 className="text-xl font-semibold">Roadmap</h2>
             {s.daysToFinish ? (
@@ -155,9 +155,9 @@ async function Today() {
               </li>
             ))}
           </ul>
-        </Panel>
+        </section>
 
-        <Panel className="self-start">
+        <section>
           <h2 className="text-xl font-semibold">Up next</h2>
           {upNext.length > 0 ? (
             <>
@@ -169,7 +169,7 @@ async function Today() {
           ) : (
             <p className="mt-2 text-muted">Every topic is studied. Keep the quizzes going so it stays that way.</p>
           )}
-        </Panel>
+        </section>
       </div>
     </div>
   );
@@ -177,7 +177,7 @@ async function Today() {
 
 function Figure({ label, value, note, children }: { label: string; value: string; note: string; children?: React.ReactNode }) {
   return (
-    <div className="p-5 sm:p-6">
+    <div className="py-5 pr-4 sm:py-6">
       <dt className="text-sm font-medium text-muted">{label}</dt>
       <dd>
         <p className="tabular mt-1 font-display text-[2rem] font-semibold leading-none tracking-tight">{value}</p>

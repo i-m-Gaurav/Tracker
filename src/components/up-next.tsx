@@ -44,7 +44,7 @@ export function UpNext({ items }: { items: UpNextItem[] }) {
                 disabled={done}
                 aria-label={`Mark "${item.title}" as studied`}
                 className={`mt-0.5 grid size-[22px] shrink-0 place-items-center rounded-[7px] border-[1.5px] transition-colors ${
-                  done ? "border-iris bg-iris text-white" : "border-muted/50 bg-surface hover:border-iris"
+                  done ? "border-iris bg-iris text-paper" : "border-muted/50 bg-surface hover:border-iris"
                 }`}
               >
                 {done ? <Check className="size-3.5" strokeWidth={3} /> : null}

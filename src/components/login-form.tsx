@@ -24,7 +24,7 @@ export function LoginForm() {
           {error}
         </p>
       ) : null}
-      <button type="submit" disabled={pending} className="w-full rounded-xl bg-iris px-4 py-3 font-semibold text-white hover:bg-iris-deep disabled:opacity-50">
+      <button type="submit" disabled={pending} className="w-full rounded-xl bg-iris px-4 py-3 font-semibold text-paper hover:bg-iris-deep disabled:opacity-50">
         {pending ? "Checking…" : "Open tracker"}
       </button>
     </form>

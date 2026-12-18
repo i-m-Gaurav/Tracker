@@ -1,27 +1,27 @@
 @import "tailwindcss";
 
 @theme static {
-  --color-paper: #eef0f7;
-  --color-surface: #ffffff;
-  --color-ink: #171a3a;
-  --color-muted: #5d6286;
-  --color-line: #d9dcec;
-  --color-iris: #3d2fe8;
-  --color-iris-deep: #2a1fb8;
-  --color-iris-soft: #e8e6fd;
-  --color-marigold: #ffb224;
-  --color-marigold-soft: #fff1d1;
-  --color-mint: #0b8f68;
-  --color-mint-soft: #dcf5ec;
-  --color-rose: #d93a52;
-  --color-rose-soft: #fde4e8;
+  --color-paper: #0b0c16;
+  --color-surface: #131528;
+  --color-ink: #eeeffa;
+  --color-muted: #969bbd;
+  --color-line: #262943;
+  --color-iris: #8a7dff;
+  --color-iris-deep: #b3abff;
+  --color-iris-soft: #211f48;
+  --color-marigold: #ffb938;
+  --color-marigold-soft: #382a0a;
+  --color-mint: #3dd6a3;
+  --color-mint-soft: #0d3226;
+  --color-rose: #ff6f88;
+  --color-rose-soft: #3b1521;
 
-  /* Activity ramp: empty, then four steps of iris. */
-  --color-heat-0: #e1e4f1;
-  --color-heat-1: #c5c0fb;
-  --color-heat-2: #9d92f8;
-  --color-heat-3: #6b5cf1;
-  --color-heat-4: #3d2fe8;
+  /* Activity ramp: empty, then four steps that get brighter. */
+  --color-heat-0: #1a1c33;
+  --color-heat-1: #312b78;
+  --color-heat-2: #5146c4;
+  --color-heat-3: #8a7dff;
+  --color-heat-4: #cfc9ff;
 
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-display-face), var(--font-body), ui-sans-serif, system-ui, sans-serif;
@@ -29,7 +29,7 @@
 }
 
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 body {

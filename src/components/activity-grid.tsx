@@ -5,6 +5,8 @@ import { formatDay, plural, shiftDay, weekday } from "@/lib/dates";
 import type { Activity } from "@/lib/types";
 
 const WEEKS = 50;
+/** One column: a 15px cell plus a 4px gap. */
+const STEP = 19;
 
 function level(study: number) {
   if (study <= 0) return 0;
@@ -52,7 +54,13 @@ export function ActivityGrid({ activity, today }: { activity: Activity; today: s
 
   useEffect(() => {
     // On narrow screens the grid scrolls; start at the most recent week.
-    if (scroller.current) scroller.current.scrollLeft = scroller.current.scrollWidth;
+    const toEnd = () => {
+      if (scroller.current) scroller.current.scrollLeft = scroller.current.scrollWidth;
+    };
+    toEnd();
+    // Again once layout has settled (fonts, streamed content).
+    const frame = requestAnimationFrame(toEnd);
+    return () => cancelAnimationFrame(frame);
   }, []);
 
   return (
@@ -60,16 +68,16 @@ export function ActivityGrid({ activity, today }: { activity: Activity; today: s
       <div ref={scroller} className="overflow-x-auto pb-2">
         <div className="inline-grid min-w-full grid-cols-[auto_1fr] gap-x-2">
           <div />
-          <div className="relative h-5 text-xs text-muted" style={{ width: WEEKS * 18 - 4 }}>
+          <div className="relative h-5 text-xs text-muted" style={{ width: WEEKS * STEP - 4 }}>
             {months.map((m) => (
-              <span key={m.index} className="absolute top-0" style={{ left: m.index * 18 }}>
+              <span key={m.index} className="absolute top-0" style={{ left: m.index * STEP }}>
                 {m.label}
               </span>
             ))}
           </div>
-          <div aria-hidden className="grid grid-rows-7 gap-1 text-[11px] leading-[14px] text-muted">
+          <div aria-hidden className="grid grid-rows-7 gap-1 text-[11px] leading-[15px] text-muted">
             {["Mon", "", "Wed", "", "Fri", "", ""].map((d, i) => (
-              <span key={i} className="h-[14px]">
+              <span key={i} className="h-[15px]">
                 {d}
               </span>
             ))}
@@ -78,11 +86,11 @@ export function ActivityGrid({ activity, today }: { activity: Activity; today: s
             role="img"
             aria-label="Study activity over the last year. Select a day for details."
             className="grid grid-flow-col grid-rows-7 gap-1"
-            style={{ width: WEEKS * 18 - 4 }}
+            style={{ width: WEEKS * STEP - 4 }}
           >
             {weeks.flatMap((column) =>
               column.map((key, d) => {
-                if (!key) return <span key={`${column[0]}-${d}`} className="size-[14px]" />;
+                if (!key) return <span key={`${column[0]}-${d}`} className="size-[15px]" />;
                 const a = activity[key];
                 const isSelected = key === selected;
                 return (
@@ -91,8 +99,8 @@ export function ActivityGrid({ activity, today }: { activity: Activity; today: s
                     title={describe(key, a, today)}
                     onMouseEnter={() => setSelected(key)}
                     onClick={() => setSelected(key)}
-                    className={`relative grid size-[14px] place-items-center rounded-[4px] transition-transform ${
-                      key === today ? "ring-[1.5px] ring-ink ring-offset-1 ring-offset-surface" : ""
+                    className={`relative grid size-[15px] place-items-center rounded-[4px] transition-transform ${
+                      key === today ? "ring-[1.5px] ring-ink ring-offset-1 ring-offset-paper" : ""
                     } ${isSelected ? "scale-125" : ""}`}
                     style={{ background: `var(--color-heat-${level(a?.study ?? 0)})` }}
                   >
